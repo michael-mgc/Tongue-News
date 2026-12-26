@@ -10,10 +10,19 @@ function getPage (ids, start, count){
     return firstTen;
 }
 
+async function getStoryDetail(id) {
+    const response = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`);
+    const story = await response.json();
+    return story;
+    
+}
+
 async function init(){
     const ids = await getNewStoryIds();
     const firstTen = getPage(ids, 0, 10);
     console.log(firstTen);
+    const story = await getStoryDetail(firstTen[0]);
+    console.log (story);
 }
  
 
