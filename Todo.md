@@ -9,7 +9,7 @@
 - [x] Chiamata a `newstories` e lista di ID
 - [x] Primi 10 ID (`getPage`)
 - [x] Dettaglio di una singola notizia (`getStoryDetail`)
-- [ ] Dettaglio di tutte e 10 (`Promise.all`)
+- [x] Dettaglio di tutte e 10 (`Promise.all`)
 - [ ] Spostare le chiamate in `js/api.js`
 
 ## Fase 2: la pagina

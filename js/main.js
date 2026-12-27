@@ -6,6 +6,7 @@ async function init(){
     const stories = await getStories(firstTen);
     console.log (stories);
     console.log (stories.map(story => story.title));
+    renderStories(stories);
 
 }
 // Rete: chiede all'API la lista degli ID delle ultime notizie
@@ -40,6 +41,17 @@ async function getStoryDetail(id) {
 
 
  
+
+// Pagina: mostra le notizie nel contenitore
+function renderStories(stories) {
+    const list = document.querySelector("#news-list");
+
+    stories.forEach(story => {
+        const title = document.createElement("h2");
+        title.textContent = story.title;
+        list.appendChild(title);
+    });
+}
 
 
 init()
