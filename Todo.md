@@ -8,7 +8,7 @@
 ## Fase 1: i dati
 - [x] Chiamata a `newstories` e lista di ID
 - [x] Primi 10 ID (`getPage`)
-- [ ] Dettaglio di una singola notizia (`getStoryDetail`)
+- [x] Dettaglio di una singola notizia (`getStoryDetail`)
 - [ ] Dettaglio di tutte e 10 (`Promise.all`)
 - [ ] Spostare le chiamate in `js/api.js`
 

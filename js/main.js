@@ -1,15 +1,35 @@
+// Registra: chiama le altre funzioni nell'ordine giusto
+async function init(){
+    const ids = await getNewStoryIds();
+    const firstTen = getPage(ids, 0, 10);
+    console.log(firstTen);
+    const stories = await getStories(firstTen);
+    console.log (stories);
+    console.log (stories.map(story => story.title));
 
+}
+// Rete: chiede all'API la lista degli ID delle ultime notizie
 async function getNewStoryIds() {
     const response = await fetch("https://hacker-news.firebaseio.com/v0/newstories.json");
     const ids = await response.json();
     return ids;
 }
 
+// lista; ne taglia un pezzo
 function getPage (ids, start, count){
     const firstTen = ids.slice( start, count);
     return firstTen;
 }
 
+// Rete: chiede il dettaglio di TUTTI gli ID, lanciando le chiamate insieme
+async function getStories(ids) {
+    const promises = ids.map(id => getStoryDetail(id))
+    const stories = await Promise.all(promises);
+    return stories;
+    
+}
+
+// Rete: chiede il dettaglio di UN solo ID
 async function getStoryDetail(id) {
     const response = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`);
     const story = await response.json();
@@ -17,15 +37,9 @@ async function getStoryDetail(id) {
     
 }
 
-async function init(){
-    const ids = await getNewStoryIds();
-    const firstTen = getPage(ids, 0, 10);
-    console.log(firstTen);
-    const story = await getStoryDetail(firstTen[0]);
-    console.log (story);
-}
+
+
  
 
 
 init()
-
