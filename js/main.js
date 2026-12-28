@@ -48,8 +48,17 @@ function renderStories(stories) {
 
     stories.forEach(story => {
         const title = document.createElement("h2");
+        const link = document.createElement("a");
+
         title.textContent = story.title;
+        link.textContent = story.title;
+        link.href = story.url || `https://news.ycombinator.com/item?${story.id}`;
+        link.target = `_blank`;
+        link.rel = "noopener noreferrer";
+
         list.appendChild(title);
+        title.appendChild(link);
+
     });
 }
 
