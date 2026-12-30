@@ -38,6 +38,12 @@ async function getStoryDetail(id) {
     
 }
 
+// Data: trasforma i secondi di Hacker News in una data leggibile
+function formatDate(timestamp) {  
+    const date = new Date(timestamp * 1000);
+    return date.toLocaleDateString("it-IT");
+}
+
 
 
  
@@ -59,6 +65,9 @@ function renderStories(stories) {
         list.appendChild(title);
         title.appendChild(link);
 
+        const date = document.createElement("p");
+        date.textContent = formatDate(story.time);
+        list.append(date);
     });
 }
 
